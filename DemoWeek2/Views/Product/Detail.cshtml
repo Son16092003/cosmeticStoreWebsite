@@ -1,0 +1,134 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Product Details";
+}
+@model DemoWeek2.Models.Product
+
+<!-- Breadcrumb Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12">
+            <nav class="breadcrumb bg-light mb-30">
+                <a class="breadcrumb-item text-dark" href="#">Home</a>
+                <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                <span class="breadcrumb-item active">Product Detail</span>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+<!-- Product Detail Start -->
+<div class="container-fluid pb-5">
+    <div class="row px-xl-5">
+        <!-- Product Image -->
+        <div class="col-lg-5 mb-30">
+            <div class="bg-light p-3">
+                <img class="img-fluid w-100" src="~/assets/img/@Model.Image" alt="@Model.Name">
+            </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-lg-7 h-auto mb-30">
+            <div class="h-100 bg-light p-30">
+                <h3>@Model.Name</h3>
+                <div class="d-flex mb-3">
+                    <div class="text-primary mr-2">
+                        <small class="fas fa-star"></small>
+                        <small class="fas fa-star"></small>
+                        <small class="fas fa-star"></small>
+                        <small class="fas fa-star"></small>
+                        <small class="fas fa-star"></small>
+                    </div>
+                    <small class="pt-1">(99 Reviews)</small>
+                </div>
+
+                <!-- Price & Discount -->
+                @if (Model.Discount > 0)
+                {
+                    double discountedPrice = (Model.Price ?? 0) * (100 - (Model.Discount ?? 0)) / 100;
+                    <h3 class="font-weight-semi-bold mb-4">
+                        $@discountedPrice.ToString("0.00")
+                        <del class="text-muted ml-2" style="font-size: 1rem;">$@Model.Price</del>
+                    </h3>
+                    <div class="mb-3">
+                        <span class="badge badge-danger">SALE @Model.Discount% OFF</span>
+                    </div>
+                }
+                else
+                {
+                    <h3 class="font-weight-semi-bold mb-4">$@Model.Price</h3>
+                }
+
+                <!-- Description -->
+                <p class="mb-4">@Model.Description</p>
+
+                <!-- Quantity & Date -->
+                <div class="d-flex mb-3">
+                    <strong class="text-dark mr-3">Quantity:</strong>
+                    <span>@Model.Quantity</span>
+                </div>
+                <div class="d-flex mb-4">
+                    <strong class="text-dark mr-3">Added On:</strong>
+                    <span>@Model.Date</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex align-items-center mb-4 pt-2">
+                    <div class="input-group quantity mr-3" style="width: 130px;">
+                        <div class="input-group-btn">
+                            <button class="btn btn-primary btn-minus">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                        </div>
+                        <input type="text" class="form-control bg-secondary border-0 text-center" value="1">
+                        <div class="input-group-btn">
+                            <button class="btn btn-primary btn-plus">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nút Add to Cart mới: dùng thẻ a như một nút -->
+                    <a asp-route="addcart" asp-route-productid="@Model.Id" class="btn btn-primary px-4 d-flex align-items-center">
+                        <i class="fa fa-shopping-cart mr-2"></i> Add To Cart
+                    </a>
+                </div>
+
+
+                <!-- Social Share -->
+                <div class="d-flex pt-2">
+                    <strong class="text-dark mr-2">Share on:</strong>
+                    <div class="d-inline-flex">
+                        <a class="text-dark px-2" href="">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="text-dark px-2" href="">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a class="text-dark px-2" href="">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a class="text-dark px-2" href="">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Product Detail End -->
+<!-- Related Products (Optional) -->
+<div class="container-fluid py-5">
+    <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4">
+        <span class="bg-secondary pr-3">You May Also Like</span>
+    </h2>
+    <div class="row px-xl-5">
+        <!-- Related products can be loaded here -->
+        <div class="col-12 text-center">
+            <p>More products coming soon...</p>
+        </div>
+    </div>
+</div>
